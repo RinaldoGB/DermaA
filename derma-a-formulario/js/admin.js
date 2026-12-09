@@ -1,5 +1,5 @@
 (() => {
-  const LOGO_PATH = "assets/logo.jpg"; // Confirme o nome exato do arquivo em assets/
+  const LOGO_PATH = "assets/logo.svg"; // Confirme o nome exato do arquivo em assets/
 
   const root = document.documentElement;
   const themeToggle = document.getElementById("themeToggle");
@@ -452,7 +452,7 @@
       },
       {
         q: "07. Quais são seus hábitos?",
-        a: formatArrayWithOther(rec.q07_habitos, null)
+        a: formatArrayWithOther(rec.q07_habitos, rec.q07_outros)
       },
       {
         q: "08. O que mais incomoda você atualmente e o que gostaria de melhorar?",
@@ -526,7 +526,7 @@
     const q04 = formatArrayWithOther(rec.q04_medicamentos, rec.q04_outros);
     const q05 = formatArrayWithOther(rec.q05_procedimentos, rec.q05_outros);
     const q06 = formatArrayWithOther(rec.q06_condicoes, null);
-    const q07 = formatArrayWithOther(rec.q07_habitos, null);
+    const q07 = formatArrayWithOther(rec.q07_habitos, rec.q07_outros);
     const q08 = rec.q08_incomodo || "Não informado";
     const q09 = rec.q09_informacoes || "Nenhuma informação adicional";
 

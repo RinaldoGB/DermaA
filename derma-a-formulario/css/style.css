@@ -85,15 +85,6 @@ body {
   gap: 12px;
 }
 
-.brand-logo {
-  width: 44px;
-  height: 56px;
-  object-fit: cover;
-  border-radius: 999px;
-  border: 1px solid var(--gold);
-  flex-shrink: 0;
-}
-
 .brand-text {
   min-width: 0;
 }
@@ -514,7 +505,7 @@ input[type="date"].input {
   border-radius: 999px;
   display: inline-block;
   vertical-align: -2px;
-  margin-right: 8px;
+  margin-right: 4px;
   animation: spin 0.75s linear infinite;
 }
 
@@ -550,12 +541,11 @@ input[type="date"].input {
   place-items: center;
 }
 
+
 .success-logo {
-  width: 66px;
-  height: 90px;
-  object-fit: cover;
-  border-radius: 999px;
-  border: 1.5px solid var(--gold);
+  width: 62px;
+  height: 88px;
+  object-fit: contain;
 }
 
 .success-check {
@@ -601,7 +591,7 @@ input[type="date"].input {
   color: var(--text-secondary);
 }
 
-/* Navigation */
+/* Navigation & Botões Animados */
 .nav-row {
   margin-top: 20px;
   display: flex;
@@ -613,38 +603,85 @@ input[type="date"].input {
 .btn {
   min-height: 44px;
   border: 1px solid transparent;
-  border-radius: var(--radius-item);
+  border-radius: 999px;
   font-family: var(--font-sans);
   font-size: 14px;
   font-weight: 500;
-  padding: 10px 22px;
+  letter-spacing: 0.02em;
+  padding: 11px 24px;
   cursor: pointer;
-  transition: all 0.18s ease;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
 }
 
 .btn:disabled {
-  opacity: 0.65;
+  opacity: 0.55;
   cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+.btn:active:not(:disabled) {
+  transform: scale(0.98);
 }
 
 .btn-primary {
-  background: var(--gold);
+  background: linear-gradient(135deg, #9E7B47 0%, #836234 100%);
+  border-color: rgba(158, 123, 71, 0.45);
   color: #FCFBF8;
   margin-left: auto;
+  box-shadow: 0 8px 18px -6px rgba(131, 98, 52, 0.42);
 }
 
 .btn-primary:hover:not(:disabled) {
-  background: var(--gold-hover);
+  background: linear-gradient(135deg, #8F6E3D 0%, #73542A 100%);
+  transform: translateY(-1.5px);
+  box-shadow: 0 12px 22px -6px rgba(115, 84, 42, 0.52);
+}
+
+.btn-primary:active:not(:disabled) {
+  transform: translateY(0) scale(0.98);
 }
 
 .btn-secondary {
   background: var(--bg-surface);
   border-color: var(--border);
   color: var(--text-primary);
+  box-shadow: 0 4px 12px -6px rgba(42, 37, 32, 0.14);
 }
 
 .btn-secondary:hover:not(:disabled) {
   border-color: var(--gold);
+  background: var(--bg-hover);
+  transform: translateY(-1px);
+  box-shadow: 0 8px 16px -6px rgba(158, 123, 71, 0.22);
+}
+
+.btn-arrow-icon {
+  width: 17px;
+  height: 17px;
+  flex-shrink: 0;
+  transition: transform 0.22s ease;
+}
+
+.btn-primary:hover:not(:disabled) .btn-arrow-icon,
+.welcome-start-btn:hover:not(:disabled) .btn-arrow-icon {
+  transform: translateX(4px);
+}
+
+:root[data-theme="dark"] .btn-primary {
+  border-color: rgba(198, 161, 102, 0.4);
+  background: linear-gradient(135deg, #C6A166 0%, #A8844B 100%);
+  color: #1A1612;
+  font-weight: 600;
+  box-shadow: 0 10px 22px -8px rgba(0, 0, 0, 0.65);
+}
+
+:root[data-theme="dark"] .btn-primary:hover:not(:disabled) {
+  background: linear-gradient(135deg, #D4B178 0%, #B89358 100%);
 }
 
 .honeypot {
@@ -655,6 +692,129 @@ input[type="date"].input {
 
 .hidden {
   display: none !important;
+}
+
+/* Tela de Boas-Vindas / Mini Guia */
+.welcome-card {
+  max-width: 580px;
+  margin: 10px auto 0;
+  padding: 40px 32px 36px;
+  text-align: center;
+  border-radius: 22px;
+  animation: fadeIn 0.28s ease;
+}
+
+.welcome-logo {
+  width: 64px;
+  height: 90px;
+  object-fit: contain;
+  margin: 0 auto;
+  display: block;
+}
+
+.welcome-kicker {
+  margin: 14px 0 12px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+.welcome-title {
+  margin: 0 auto 14px;
+  max-width: 420px;
+  font-family: var(--font-serif);
+  font-size: clamp(30px, 5vw, 38px);
+  font-weight: 500;
+  line-height: 1.15;
+  color: var(--text-primary);
+}
+
+.welcome-desc {
+  margin: 0 auto 24px;
+  max-width: 460px;
+  font-size: 14px;
+  line-height: 1.65;
+  color: var(--text-secondary);
+}
+
+.welcome-guide-box {
+  max-width: 470px;
+  margin: 0 auto 28px;
+  padding: 20px 22px;
+  border-radius: 14px;
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  text-align: left;
+}
+
+.guide-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  font-size: 13.5px;
+  line-height: 1.45;
+  color: var(--text-primary);
+}
+
+.guide-icon {
+  width: 18px;
+  height: 18px;
+  margin-top: 2px;
+  color: var(--gold);
+  flex-shrink: 0;
+}
+
+.guide-icon svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.welcome-start-btn {
+  margin: 0 auto;
+  min-width: 230px;
+  padding: 14px 30px;
+  border-radius: 999px;
+  border: 1px solid rgba(158, 123, 71, 0.45);
+  background: linear-gradient(135deg, #9E7B47 0%, #836234 100%);
+  color: #FCFBF8;
+  font-family: var(--font-sans);
+  font-size: 14.5px;
+  font-weight: 500;
+  letter-spacing: 0.03em;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  box-shadow: 0 8px 20px -6px rgba(131, 98, 52, 0.45);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+
+.welcome-start-btn:hover:not(:disabled) {
+  background: linear-gradient(135deg, #8F6E3D 0%, #73542A 100%);
+  transform: translateY(-1.5px);
+  box-shadow: 0 12px 24px -6px rgba(115, 84, 42, 0.55);
+}
+
+.welcome-start-btn:active:not(:disabled) {
+  transform: translateY(0) scale(0.98);
+}
+
+:root[data-theme="dark"] .welcome-start-btn {
+  border-color: rgba(198, 161, 102, 0.4);
+  background: linear-gradient(135deg, #C6A166 0%, #A8844B 100%);
+  color: #1A1612;
+  font-weight: 600;
+  box-shadow: 0 10px 24px -8px rgba(0, 0, 0, 0.65);
+}
+
+:root[data-theme="dark"] .welcome-start-btn:hover:not(:disabled) {
+  background: linear-gradient(135deg, #D4B178 0%, #B89358 100%);
 }
 
 /* Mobile refinado */
@@ -669,9 +829,11 @@ input[type="date"].input {
   }
 
   .brand-logo {
-    width: 34px;
-    height: 44px;
-  }
+  width: 38px;
+  height: 54px;
+  object-fit: contain;
+  flex-shrink: 0;
+}
 
   .brand-name {
     font-size: 19px;
@@ -762,105 +924,10 @@ input[type="date"].input {
   }
 
   .btn {
-    padding: 10px 16px;
+    padding: 10px 18px;
     font-size: 13.5px;
   }
-}
 
-/* Tela de Boas-Vindas / Mini Guia */
-.welcome-card {
-  max-width: 580px;
-  margin: 10px auto 0;
-  padding: 40px 32px 36px;
-  text-align: center;
-  border-radius: 22px;
-  animation: fadeIn 0.28s ease;
-}
-
-.welcome-logo {
-  width:60px;
-  height: 72px;
-  object-fit: cover;
-  border-radius: 999px;
-}
-
-.welcome-kicker {
-  margin: 0 0 12px;
-  font-size: 11px;
-  font-weight: 600;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-  color: var(--gold);
-}
-
-.welcome-title {
-  margin: 0 auto 14px;
-  max-width: 420px;
-  font-family: var(--font-serif);
-  font-size: clamp(30px, 5vw, 38px);
-  font-weight: 500;
-  line-height: 1.15;
-  color: var(--text-primary);
-}
-
-.welcome-desc {
-  margin: 0 auto 24px;
-  max-width: 460px;
-  font-size: 14px;
-  line-height: 1.65;
-  color: var(--text-secondary);
-}
-
-.welcome-guide-box {
-  max-width: 470px;
-  margin: 0 auto 28px;
-  padding: 20px 22px;
-  border-radius: 14px;
-  background: var(--bg-subtle);
-  border: 1px solid var(--border);
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
-  text-align: left;
-}
-
-.guide-item {
-  display: flex;
-  align-items: flex-start;
-  gap: 12px;
-  font-size: 13.5px;
-  line-height: 1.45;
-  color: var(--text-primary);
-}
-
-.guide-icon {
-  width: 18px;
-  height: 18px;
-  margin-top: 2px;
-  color: var(--gold);
-  flex-shrink: 0;
-}
-
-.guide-icon svg {
-  width: 100%;
-  height: 100%;
-  display: block;
-}
-
-.welcome-start-btn {
-  margin: 0 auto;
-  min-width: 220px;
-  padding: 13px 28px;
-  border-radius: 12px;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 10px;
-  font-size: 14.5px;
-  font-weight: 500;
-}
-
-@media (max-width: 600px) {
   .welcome-card {
     margin-top: 4px;
     padding: 30px 18px 28px;

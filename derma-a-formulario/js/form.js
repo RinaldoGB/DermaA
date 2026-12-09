@@ -215,6 +215,7 @@
       q05_outros: document.getElementById("q05OutrosTexto")?.value.trim() || null,
       q06_condicoes: getCheckedValues("q06_condicoes"),
       q07_habitos: getCheckedValues("q07_habitos"),
+      q07_outros: document.getElementById("q07OutrosTexto")?.value.trim() || null,
       q08_incomodo: document.getElementById("q08_incomodo").value.trim() || null,
       q09_informacoes: document.getElementById("q09_informacoes").value.trim() || null,
       status_validacao: "pendente"

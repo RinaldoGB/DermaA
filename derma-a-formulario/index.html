@@ -4,8 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Derma A - Formulário de Pré-consulta</title>
-  <link rel="icon" type="image/jpeg" href="assets/logo.jpg" />
-  <link rel="apple-touch-icon" href="assets/logo.jpg" />
+  <link rel="icon" type="image/png" href="assets/logo.svg" />
+  <link rel="apple-touch-icon" href="assets/logo.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
@@ -18,7 +18,7 @@
   <div class="page">
     <header class="topbar">
       <div class="brand">
-        <img src="assets/logo.jpg" alt="Logo DERMA A" class="brand-logo" />
+        <img src="assets/logo.svg" alt="Logo DERMA A" class="brand-logo" />
         <div class="brand-text">
           <div class="brand-name">D E R M A &nbsp; A</div>
           <div class="brand-sub">MEDICINE &amp; AESTHETICS</div>
@@ -43,7 +43,7 @@
       <!-- TELA DE BOAS-VINDAS / MINI GUIA -->
       <section id="welcomeCard" class="card welcome-card">
         <div class="welcome-logo-badge">
-          <img src="assets/logo.jpg" alt="DERMA A" class="welcome-logo" />
+          <img src="assets/logo.svg" alt="DERMA A" class="welcome-logo" />
         </div>
 
         <p class="welcome-kicker">DERMA A · MEDICINE &amp; AESTHETICS</p>
@@ -87,9 +87,21 @@
           </div>
         </div>
 
-        <button type="button" id="startFormBtn" class="btn btn-primary welcome-start-btn">
+        <button type="button" id="startFormBtn" class="btn welcome-start-btn">
           <span>Iniciar formulário</span>
-          <span aria-hidden="true">→</span>
+          <svg
+            class="btn-arrow-icon"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <line x1="5" y1="12" x2="19" y2="12"></line>
+            <polyline points="13 6 19 12 13 18"></polyline>
+          </svg>
         </button>
       </section>
 
@@ -310,6 +322,11 @@
                   <label class="option-chip"><input type="checkbox" value="Consumo de bebidas alcoólicas" /><span>Consumo de bebidas alcoólicas</span></label>
                   <label class="option-chip"><input type="checkbox" value="Atividade física regular" /><span>Atividade física regular</span></label>
                   <label class="option-chip"><input type="checkbox" value="Uso diário de protetor solar" /><span>Uso diário de protetor solar</span></label>
+                  <label class="option-chip"><input type="checkbox" value="Outros" data-exclusive-target="q07_outros_detalhe" /><span>Outros</span></label>
+                </div>
+                <div class="conditional-box hidden" id="q07_outros_detalhe">
+                  <label class="label" for="q07OutrosTexto">Outros hábitos</label>
+                  <input id="q07OutrosTexto" type="text" class="input" placeholder="Especifique se desejar" />
                 </div>
               </div>
             </div>
@@ -356,7 +373,7 @@
           <!-- TELA DE SUCESSO ANIMADA -->
           <section id="successCard" class="card success-card hidden" aria-live="polite">
             <div class="success-badge-wrap">
-              <img src="assets/logo.jpg" alt="DERMA A" class="success-logo" />
+              <img src="assets/logo.svg" alt="DERMA A" class="success-logo" />
               <div class="success-check" aria-hidden="true">✓</div>
             </div>
             <h2 class="success-title">Pré-consulta enviada</h2>
@@ -370,7 +387,22 @@
 
           <div class="nav-row" id="navRow">
             <button type="button" id="prevBtn" class="btn btn-secondary" disabled>Voltar</button>
-            <button type="button" id="nextBtn" class="btn btn-primary">Continuar</button>
+            <button type="button" id="nextBtn" class="btn btn-primary">
+              <span>Continuar</span>
+              <svg
+                class="btn-arrow-icon"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+                <polyline points="13 6 19 12 13 18"></polyline>
+              </svg>
+            </button>
             <button type="submit" id="submitBtn" class="btn btn-primary hidden">
               <span class="btn-spinner hidden" id="submitSpinner" aria-hidden="true"></span>
               <span id="submitLabel">Enviar pré-consulta</span>
