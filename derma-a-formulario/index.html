@@ -3,7 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>DERMA A — Sua pré-consulta</title>
+  <title>Derma A - Formulário de Pré-consulta</title>
+  <link rel="icon" type="image/jpeg" href="assets/logo.jpg" />
+  <link rel="apple-touch-icon" href="assets/logo.jpg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
@@ -38,288 +40,344 @@
     </header>
 
     <main class="main">
-      <section class="hero">
-        <h1 class="hero-title">Sua pré-consulta</h1>
-        <p class="hero-subtitle">Conhecer você é o primeiro passo para um cuidado personalizado.</p>
+      <!-- TELA DE BOAS-VINDAS / MINI GUIA -->
+      <section id="welcomeCard" class="card welcome-card">
+        <div class="welcome-logo-badge">
+          <img src="assets/logo.jpg" alt="DERMA A" class="welcome-logo" />
+        </div>
+
+        <p class="welcome-kicker">DERMA A · MEDICINE &amp; AESTHETICS</p>
+
+        <h1 class="welcome-title">Seja bem-vindo à sua pré-consulta.</h1>
+
+        <p class="welcome-desc">
+          Antes da sua consulta, gostaríamos de conhecer um pouco mais sobre sua saúde e seus
+          objetivos. Isso ajuda a equipe médica a atender você com ainda mais cuidado e atenção.
+        </p>
+
+        <div class="welcome-guide-box">
+          <div class="guide-item">
+            <span class="guide-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="9"></circle>
+                <polyline points="12 7 12 12 15 14"></polyline>
+              </svg>
+            </span>
+            <span>Leva só alguns minutinhos — você pode preencher com calma.</span>
+          </div>
+
+          <div class="guide-item">
+            <span class="guide-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                <polyline points="9 12 11 14 15 10"></polyline>
+              </svg>
+            </span>
+            <span>Suas informações são confidenciais e de uso exclusivo da clínica.</span>
+          </div>
+
+          <div class="guide-item">
+            <span class="guide-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="3" width="18" height="18" rx="4"></rect>
+                <polyline points="9 12 11 14 15 10"></polyline>
+              </svg>
+            </span>
+            <span>Você pode voltar entre as etapas e revisar tudo antes de confirmar o envio.</span>
+          </div>
+        </div>
+
+        <button type="button" id="startFormBtn" class="btn btn-primary welcome-start-btn">
+          <span>Iniciar formulário</span>
+          <span aria-hidden="true">→</span>
+        </button>
       </section>
 
-      <nav class="stepper-wrap" aria-label="Progresso da pré-consulta">
-        <ol class="stepper" id="stepperList">
-          <li class="step-item" data-step="0">
-            <span class="step-dot">1</span>
-            <span class="step-label">Identificação</span>
-          </li>
-          <li class="step-item" data-step="1">
-            <span class="step-dot">2</span>
-            <span class="step-label">Motivo e saúde</span>
-          </li>
-          <li class="step-item" data-step="2">
-            <span class="step-dot">3</span>
-            <span class="step-label">Histórico e hábitos</span>
-          </li>
-          <li class="step-item" data-step="3">
-            <span class="step-dot">4</span>
-            <span class="step-label">Relato e envio</span>
-          </li>
-        </ol>
-        <p class="sr-status" id="stepStatus" aria-live="polite">Etapa 1 de 4: Identificação</p>
-      </nav>
-
-      <form id="preConsultaForm" novalidate>
-        <!-- ETAPA 1: Identificação -->
-        <fieldset class="form-step active" data-step="0">
-          <div class="card">
-            <h2 class="step-heading">Dados iniciais</h2>
-            <p class="step-desc">Informações básicas para identificar sua ficha antes do atendimento.</p>
-
-            <div class="grid-2">
-              <div class="field field-full">
-                <label class="label" for="nomeCompleto">
-                  Nome completo <span class="required">*</span>
-                </label>
-                <input
-                  id="nomeCompleto"
-                  name="nomeCompleto"
-                  type="text"
-                  class="input"
-                  placeholder="Digite seu nome completo"
-                  required
-                />
-                <span class="error-msg" data-for="nomeCompleto"></span>
-              </div>
-
-              <div class="field">
-                <label class="label" for="dataNascimento">
-                  Data de nascimento <span class="required">*</span>
-                </label>
-                <input
-                  id="dataNascimento"
-                  name="dataNascimento"
-                  type="date"
-                  class="input"
-                  required
-                />
-                <span class="error-msg" data-for="dataNascimento"></span>
-              </div>
-            </div>
-
-            <!-- Honeypot anti-spam -->
-            <div class="honeypot" aria-hidden="true">
-              <label for="website">Website</label>
-              <input id="website" name="website" type="text" tabindex="-1" autocomplete="off" />
-            </div>
-          </div>
-        </fieldset>
-
-        <!-- ETAPA 2: Perguntas 01, 02 e 03 -->
-        <fieldset class="form-step" data-step="1">
-          <div class="card">
-            <div class="question-block">
-              <legend class="question-title">01. Qual o principal motivo da sua consulta?</legend>
-              <div class="options-grid" data-group="q01_motivo">
-                <label class="option-chip"><input type="checkbox" value="Rejuvenescimento facial" /><span>Rejuvenescimento facial</span></label>
-                <label class="option-chip"><input type="checkbox" value="Rugas e linhas de expressão" /><span>Rugas e linhas de expressão</span></label>
-                <label class="option-chip"><input type="checkbox" value="Flacidez facial ou corporal" /><span>Flacidez facial ou corporal</span></label>
-                <label class="option-chip"><input type="checkbox" value="Manchas e melasma" /><span>Manchas e melasma</span></label>
-                <label class="option-chip"><input type="checkbox" value="Acne e cicatrizes" /><span>Acne e cicatrizes</span></label>
-                <label class="option-chip"><input type="checkbox" value="Qualidade e textura da pele" /><span>Qualidade e textura da pele</span></label>
-                <label class="option-chip"><input type="checkbox" value="Contorno facial e papada" /><span>Contorno facial e papada</span></label>
-                <label class="option-chip"><input type="checkbox" value="Gordura localizada e celulite" /><span>Gordura localizada e celulite</span></label>
-                <label class="option-chip"><input type="checkbox" value="Outros" data-exclusive-target="q01_outros_detalhe" /><span>Outros</span></label>
-              </div>
-              <div class="conditional-box hidden" id="q01_outros_detalhe">
-                <label class="label" for="q01OutrosTexto">Especifique o motivo</label>
-                <input id="q01OutrosTexto" type="text" class="input" placeholder="Qual o motivo?" />
-              </div>
-            </div>
-
-            <hr class="divider" />
-
-            <div class="question-block">
-              <legend class="question-title">02. Possui alguma doença ou condição de saúde?</legend>
-              <div class="options-grid" data-group="q02_saude">
-                <label class="option-chip"><input type="checkbox" value="Hipertensão" /><span>Hipertensão</span></label>
-                <label class="option-chip"><input type="checkbox" value="Diabetes" /><span>Diabetes</span></label>
-                <label class="option-chip"><input type="checkbox" value="Doença da tireoide" /><span>Doença da tireoide</span></label>
-                <label class="option-chip"><input type="checkbox" value="Doença cardíaca" /><span>Doença cardíaca</span></label>
-                <label class="option-chip"><input type="checkbox" value="Doença autoimune" /><span>Doença autoimune</span></label>
-                <label class="option-chip"><input type="checkbox" value="Doença neuromuscular" /><span>Doença neuromuscular</span></label>
-                <label class="option-chip"><input type="checkbox" value="Histórico de câncer" /><span>Histórico de câncer</span></label>
-                <label class="option-chip"><input type="checkbox" value="Trombose ou alteração da coagulação" /><span>Trombose ou alteração da coagulação</span></label>
-                <label class="option-chip"><input type="checkbox" value="Outras" data-exclusive-target="q02_outras_detalhe" /><span>Outras</span></label>
-                <label class="option-chip"><input type="checkbox" value="Nenhuma" data-none="true" /><span>Nenhuma</span></label>
-              </div>
-              <div class="conditional-box hidden" id="q02_outras_detalhe">
-                <label class="label" for="q02OutrasTexto">Outras condições de saúde</label>
-                <input id="q02OutrasTexto" type="text" class="input" placeholder="Especifique se desejar" />
-              </div>
-            </div>
-
-            <hr class="divider" />
-
-            <div class="question-block">
-              <legend class="question-title">03. Possui alguma alergia?</legend>
-              <div class="options-inline" data-group="q03_alergia">
-                <label class="option-chip compact">
-                  <input type="radio" name="q03_alergia" value="Sim" />
-                  <span>Sim</span>
-                </label>
-                <label class="option-chip compact">
-                  <input type="radio" name="q03_alergia" value="Não" />
-                  <span>Não</span>
-                </label>
-              </div>
-              <div class="conditional-box hidden" id="q03_alergia_detalhe">
-                <label class="label" for="q03AlergiaDetalhe">
-                  Quais alergias e reações? (medicamentos, cosméticos, alimentos, etc.)
-                </label>
-                <textarea
-                  id="q03AlergiaDetalhe"
-                  name="q03AlergiaDetalhe"
-                  rows="2"
-                  class="textarea"
-                  placeholder="Ex.: Dipirona (urticária); ácido glicólico (ardência intensa)"
-                ></textarea>
-              </div>
-            </div>
-          </div>
-        </fieldset>
-
-        <!-- ETAPA 3: Perguntas 04, 05, 06 e 07 -->
-        <fieldset class="form-step" data-step="2">
-          <div class="card">
-            <div class="question-block">
-              <legend class="question-title">04. Faz uso de algum medicamento?</legend>
-              <div class="options-grid" data-group="q04_medicamentos">
-                <label class="option-chip"><input type="checkbox" value="Anticoagulantes ou AAS" /><span>Anticoagulantes ou AAS</span></label>
-                <label class="option-chip"><input type="checkbox" value="Corticoides ou imunossupressores" /><span>Corticoides ou imunossupressores</span></label>
-                <label class="option-chip"><input type="checkbox" value="Roacutan (isotretinoína)" /><span>Roacutan (isotretinoína)</span></label>
-                <label class="option-chip"><input type="checkbox" value="Reposição hormonal" /><span>Reposição hormonal</span></label>
-                <label class="option-chip"><input type="checkbox" value="Medicamentos para emagrecimento" /><span>Medicamentos para emagrecimento</span></label>
-                <label class="option-chip"><input type="checkbox" value="Outros" data-exclusive-target="q04_outros_detalhe" /><span>Outros</span></label>
-                <label class="option-chip"><input type="checkbox" value="Nenhum" data-none="true" /><span>Nenhum</span></label>
-              </div>
-              <div class="conditional-box hidden" id="q04_outros_detalhe">
-                <label class="label" for="q04OutrosTexto">Outros medicamentos</label>
-                <input id="q04OutrosTexto" type="text" class="input" placeholder="Especifique se desejar" />
-              </div>
-            </div>
-
-            <hr class="divider" />
-
-            <div class="question-block">
-              <legend class="question-title">05. Já realizou algum procedimento estético?</legend>
-              <div class="options-grid" data-group="q05_procedimentos">
-                <label class="option-chip"><input type="checkbox" value="Toxina botulínica" /><span>Toxina botulínica</span></label>
-                <label class="option-chip"><input type="checkbox" value="Preenchimento facial" /><span>Preenchimento facial</span></label>
-                <label class="option-chip"><input type="checkbox" value="Bioestimuladores de colágeno" /><span>Bioestimuladores de colágeno</span></label>
-                <label class="option-chip"><input type="checkbox" value="PMMA ou preenchimento permanente" /><span>PMMA ou preenchimento permanente</span></label>
-                <label class="option-chip"><input type="checkbox" value="Fios de sustentação" /><span>Fios de sustentação</span></label>
-                <label class="option-chip"><input type="checkbox" value="Lasers ou outras tecnologias" /><span>Lasers ou outras tecnologias</span></label>
-                <label class="option-chip"><input type="checkbox" value="Cirurgia plástica" /><span>Cirurgia plástica</span></label>
-                <label class="option-chip"><input type="checkbox" value="Outros" data-exclusive-target="q05_outros_detalhe" /><span>Outros</span></label>
-                <label class="option-chip"><input type="checkbox" value="Nunca realizei" data-none="true" /><span>Nunca realizei</span></label>
-              </div>
-              <div class="conditional-box hidden" id="q05_outros_detalhe">
-                <label class="label" for="q05OutrosTexto">Outros procedimentos</label>
-                <input id="q05OutrosTexto" type="text" class="input" placeholder="Especifique se desejar" />
-              </div>
-            </div>
-
-            <hr class="divider" />
-
-            <div class="question-block">
-              <legend class="question-title">06. Apresenta alguma das condições abaixo?</legend>
-              <div class="options-grid" data-group="q06_condicoes">
-                <label class="option-chip"><input type="checkbox" value="Gestação ou possibilidade de gravidez" /><span>Gestação ou possibilidade de gravidez</span></label>
-                <label class="option-chip"><input type="checkbox" value="Amamentação" /><span>Amamentação</span></label>
-                <label class="option-chip"><input type="checkbox" value="Herpes recorrente" /><span>Herpes recorrente</span></label>
-                <label class="option-chip"><input type="checkbox" value="Tendência a queloides" /><span>Tendência a queloides</span></label>
-                <label class="option-chip"><input type="checkbox" value="Dificuldade de cicatrização" /><span>Dificuldade de cicatrização</span></label>
-                <label class="option-chip"><input type="checkbox" value="Marca-passo ou dispositivo eletrônico implantado" /><span>Marca-passo ou dispositivo eletrônico implantado</span></label>
-                <label class="option-chip"><input type="checkbox" value="Próteses ou implantes metálicos" /><span>Próteses ou implantes metálicos</span></label>
-                <label class="option-chip"><input type="checkbox" value="Infecção ou ferida ativa" /><span>Infecção ou ferida ativa</span></label>
-                <label class="option-chip"><input type="checkbox" value="Bronzeamento recente" /><span>Bronzeamento recente</span></label>
-                <label class="option-chip"><input type="checkbox" value="Nenhuma" data-none="true" /><span>Nenhuma</span></label>
-              </div>
-            </div>
-
-            <hr class="divider" />
-
-            <div class="question-block">
-              <legend class="question-title">07. Quais são seus hábitos?</legend>
-              <div class="options-grid" data-group="q07_habitos">
-                <label class="option-chip"><input type="checkbox" value="Tabagismo" /><span>Tabagismo</span></label>
-                <label class="option-chip"><input type="checkbox" value="Consumo de bebidas alcoólicas" /><span>Consumo de bebidas alcoólicas</span></label>
-                <label class="option-chip"><input type="checkbox" value="Atividade física regular" /><span>Atividade física regular</span></label>
-                <label class="option-chip"><input type="checkbox" value="Uso diário de protetor solar" /><span>Uso diário de protetor solar</span></label>
-              </div>
-            </div>
-          </div>
-        </fieldset>
-
-        <!-- ETAPA 4: Perguntas 08, 09 e envio -->
-        <fieldset class="form-step" data-step="3">
-          <div class="card">
-            <div class="question-block">
-              <label class="question-title" for="q08_incomodo">
-                08. O que mais incomoda você atualmente e o que gostaria de melhorar?
-              </label>
-              <textarea
-                id="q08_incomodo"
-                name="q08_incomodo"
-                rows="3"
-                class="textarea"
-                placeholder="Os detalhes serão aprofundados pela médica durante a consulta."
-              ></textarea>
-            </div>
-
-            <hr class="divider" />
-
-            <div class="question-block">
-              <label class="question-title" for="q09_informacoes">
-                09. Existe alguma outra informação importante que gostaria de compartilhar com sua médica?
-              </label>
-              <textarea
-                id="q09_informacoes"
-                name="q09_informacoes"
-                rows="3"
-                class="textarea"
-                placeholder="Opcional"
-              ></textarea>
-            </div>
-
-            <p class="confidential-note">
-              Suas informações são confidenciais e destinadas ao seu atendimento médico.
-            </p>
-            <div id="submitFeedback" class="feedback-msg hidden" role="status"></div>
-          </div>
-        </fieldset>
-
-        <!-- TELA DE SUCESSO ANIMADA -->
-        <section id="successCard" class="card success-card hidden" aria-live="polite">
-          <div class="success-badge-wrap">
-            <img src="assets/logo.jpg" alt="DERMA A" class="success-logo" />
-            <div class="success-check" aria-hidden="true">✓</div>
-          </div>
-          <h2 class="success-title">Pré-consulta enviada</h2>
-          <p class="success-text">
-            Recebemos suas informações com segurança. Elas serão revisadas para o seu atendimento.
-          </p>
-          <button type="button" id="newFormBtn" class="btn btn-secondary">
-            Preencher nova ficha
-          </button>
+      <!-- CONTEÚDO DO FORMULÁRIO EM ETAPAS -->
+      <div id="formContainer" class="hidden">
+        <section class="hero">
+          <h1 class="hero-title">Sua pré-consulta</h1>
+          <p class="hero-subtitle">Conhecer você é o primeiro passo para um cuidado personalizado.</p>
         </section>
 
-        <div class="nav-row" id="navRow">
-          <button type="button" id="prevBtn" class="btn btn-secondary" disabled>Voltar</button>
-          <button type="button" id="nextBtn" class="btn btn-primary">Continuar</button>
-          <button type="submit" id="submitBtn" class="btn btn-primary hidden">
-            <span class="btn-spinner hidden" id="submitSpinner" aria-hidden="true"></span>
-            <span id="submitLabel">Enviar pré-consulta</span>
-          </button>
-        </div>
-      </form>
+        <nav class="stepper-wrap" aria-label="Progresso da pré-consulta">
+          <ol class="stepper" id="stepperList">
+            <li class="step-item" data-step="0">
+              <span class="step-dot">1</span>
+              <span class="step-label">Identificação</span>
+            </li>
+            <li class="step-item" data-step="1">
+              <span class="step-dot">2</span>
+              <span class="step-label">Motivo e saúde</span>
+            </li>
+            <li class="step-item" data-step="2">
+              <span class="step-dot">3</span>
+              <span class="step-label">Histórico e hábitos</span>
+            </li>
+            <li class="step-item" data-step="3">
+              <span class="step-dot">4</span>
+              <span class="step-label">Relato e envio</span>
+            </li>
+          </ol>
+          <p class="sr-status" id="stepStatus" aria-live="polite">Etapa 1 de 4: Identificação</p>
+        </nav>
+
+        <form id="preConsultaForm" novalidate>
+          <!-- ETAPA 1: Identificação -->
+          <fieldset class="form-step active" data-step="0">
+            <div class="card">
+              <h2 class="step-heading">Dados iniciais</h2>
+              <p class="step-desc">Informações básicas para identificar sua ficha antes do atendimento.</p>
+
+              <div class="grid-2">
+                <div class="field field-full">
+                  <label class="label" for="nomeCompleto">
+                    Nome completo <span class="required">*</span>
+                  </label>
+                  <input
+                    id="nomeCompleto"
+                    name="nomeCompleto"
+                    type="text"
+                    class="input"
+                    placeholder="Digite seu nome completo"
+                    required
+                  />
+                  <span class="error-msg" data-for="nomeCompleto"></span>
+                </div>
+
+                <div class="field">
+                  <label class="label" for="dataNascimento">
+                    Data de nascimento <span class="required">*</span>
+                  </label>
+                  <input
+                    id="dataNascimento"
+                    name="dataNascimento"
+                    type="date"
+                    class="input"
+                    required
+                  />
+                  <span class="error-msg" data-for="dataNascimento"></span>
+                </div>
+              </div>
+
+              <!-- Honeypot anti-spam -->
+              <div class="honeypot" aria-hidden="true">
+                <label for="website">Website</label>
+                <input id="website" name="website" type="text" tabindex="-1" autocomplete="off" />
+              </div>
+            </div>
+          </fieldset>
+
+          <!-- ETAPA 2: Perguntas 01, 02 e 03 -->
+          <fieldset class="form-step" data-step="1">
+            <div class="card">
+              <div class="question-block">
+                <legend class="question-title">01. Qual o principal motivo da sua consulta?</legend>
+                <div class="options-grid" data-group="q01_motivo">
+                  <label class="option-chip"><input type="checkbox" value="Rejuvenescimento facial" /><span>Rejuvenescimento facial</span></label>
+                  <label class="option-chip"><input type="checkbox" value="Rugas e linhas de expressão" /><span>Rugas e linhas de expressão</span></label>
+                  <label class="option-chip"><input type="checkbox" value="Flacidez facial ou corporal" /><span>Flacidez facial ou corporal</span></label>
+                  <label class="option-chip"><input type="checkbox" value="Manchas e melasma" /><span>Manchas e melasma</span></label>
+                  <label class="option-chip"><input type="checkbox" value="Acne e cicatrizes" /><span>Acne e cicatrizes</span></label>
+                  <label class="option-chip"><input type="checkbox" value="Qualidade e textura da pele" /><span>Qualidade e textura da pele</span></label>
+                  <label class="option-chip"><input type="checkbox" value="Contorno facial e papada" /><span>Contorno facial e papada</span></label>
+                  <label class="option-chip"><input type="checkbox" value="Gordura localizada e celulite" /><span>Gordura localizada e celulite</span></label>
+                  <label class="option-chip"><input type="checkbox" value="Outros" data-exclusive-target="q01_outros_detalhe" /><span>Outros</span></label>
+                </div>
+                <div class="conditional-box hidden" id="q01_outros_detalhe">
+                  <label class="label" for="q01OutrosTexto">Especifique o motivo</label>
+                  <input id="q01OutrosTexto" type="text" class="input" placeholder="Qual o motivo?" />
+                </div>
+              </div>
+
+              <hr class="divider" />
+
+              <div class="question-block">
+                <legend class="question-title">02. Possui alguma doença ou condição de saúde?</legend>
+                <div class="options-grid" data-group="q02_saude">
+                  <label class="option-chip"><input type="checkbox" value="Hipertensão" /><span>Hipertensão</span></label>
+                  <label class="option-chip"><input type="checkbox" value="Diabetes" /><span>Diabetes</span></label>
+                  <label class="option-chip"><input type="checkbox" value="Doença da tireoide" /><span>Doença da tireoide</span></label>
+                  <label class="option-chip"><input type="checkbox" value="Doença cardíaca" /><span>Doença cardíaca</span></label>
+                  <label class="option-chip"><input type="checkbox" value="Doença autoimune" /><span>Doença autoimune</span></label>
+                  <label class="option-chip"><input type="checkbox" value="Doença neuromuscular" /><span>Doença neuromuscular</span></label>
+                  <label class="option-chip"><input type="checkbox" value="Histórico de câncer" /><span>Histórico de câncer</span></label>
+                  <label class="option-chip"><input type="checkbox" value="Trombose ou alteração da coagulação" /><span>Trombose ou alteração da coagulação</span></label>
+                  <label class="option-chip"><input type="checkbox" value="Outras" data-exclusive-target="q02_outras_detalhe" /><span>Outras</span></label>
+                  <label class="option-chip"><input type="checkbox" value="Nenhuma" data-none="true" /><span>Nenhuma</span></label>
+                </div>
+                <div class="conditional-box hidden" id="q02_outras_detalhe">
+                  <label class="label" for="q02OutrasTexto">Outras condições de saúde</label>
+                  <input id="q02OutrasTexto" type="text" class="input" placeholder="Especifique se desejar" />
+                </div>
+              </div>
+
+              <hr class="divider" />
+
+              <div class="question-block">
+                <legend class="question-title">03. Possui alguma alergia?</legend>
+                <div class="options-inline" data-group="q03_alergia">
+                  <label class="option-chip compact">
+                    <input type="radio" name="q03_alergia" value="Sim" />
+                    <span>Sim</span>
+                  </label>
+                  <label class="option-chip compact">
+                    <input type="radio" name="q03_alergia" value="Não" />
+                    <span>Não</span>
+                  </label>
+                </div>
+                <div class="conditional-box hidden" id="q03_alergia_detalhe">
+                  <label class="label" for="q03AlergiaDetalhe">
+                    Quais alergias e reações? (medicamentos, cosméticos, alimentos, etc.)
+                  </label>
+                  <textarea
+                    id="q03AlergiaDetalhe"
+                    name="q03AlergiaDetalhe"
+                    rows="2"
+                    class="textarea"
+                    placeholder="Ex.: Dipirona (urticária); ácido glicólico (ardência intensa)"
+                  ></textarea>
+                </div>
+              </div>
+            </div>
+          </fieldset>
+
+          <!-- ETAPA 3: Perguntas 04, 05, 06 e 07 -->
+          <fieldset class="form-step" data-step="2">
+            <div class="card">
+              <div class="question-block">
+                <legend class="question-title">04. Faz uso de algum medicamento?</legend>
+                <div class="options-grid" data-group="q04_medicamentos">
+                  <label class="option-chip"><input type="checkbox" value="Anticoagulantes ou AAS" /><span>Anticoagulantes ou AAS</span></label>
+                  <label class="option-chip"><input type="checkbox" value="Corticoides ou imunossupressores" /><span>Corticoides ou imunossupressores</span></label>
+                  <label class="option-chip"><input type="checkbox" value="Roacutan (isotretinoína)" /><span>Roacutan (isotretinoína)</span></label>
+                  <label class="option-chip"><input type="checkbox" value="Reposição hormonal" /><span>Reposição hormonal</span></label>
+                  <label class="option-chip"><input type="checkbox" value="Medicamentos para emagrecimento" /><span>Medicamentos para emagrecimento</span></label>
+                  <label class="option-chip"><input type="checkbox" value="Outros" data-exclusive-target="q04_outros_detalhe" /><span>Outros</span></label>
+                  <label class="option-chip"><input type="checkbox" value="Nenhum" data-none="true" /><span>Nenhum</span></label>
+                </div>
+                <div class="conditional-box hidden" id="q04_outros_detalhe">
+                  <label class="label" for="q04OutrosTexto">Outros medicamentos</label>
+                  <input id="q04OutrosTexto" type="text" class="input" placeholder="Especifique se desejar" />
+                </div>
+              </div>
+
+              <hr class="divider" />
+
+              <div class="question-block">
+                <legend class="question-title">05. Já realizou algum procedimento estético?</legend>
+                <div class="options-grid" data-group="q05_procedimentos">
+                  <label class="option-chip"><input type="checkbox" value="Toxina botulínica" /><span>Toxina botulínica</span></label>
+                  <label class="option-chip"><input type="checkbox" value="Preenchimento facial" /><span>Preenchimento facial</span></label>
+                  <label class="option-chip"><input type="checkbox" value="Bioestimuladores de colágeno" /><span>Bioestimuladores de colágeno</span></label>
+                  <label class="option-chip"><input type="checkbox" value="PMMA ou preenchimento permanente" /><span>PMMA ou preenchimento permanente</span></label>
+                  <label class="option-chip"><input type="checkbox" value="Fios de sustentação" /><span>Fios de sustentação</span></label>
+                  <label class="option-chip"><input type="checkbox" value="Lasers ou outras tecnologias" /><span>Lasers ou outras tecnologias</span></label>
+                  <label class="option-chip"><input type="checkbox" value="Cirurgia plástica" /><span>Cirurgia plástica</span></label>
+                  <label class="option-chip"><input type="checkbox" value="Outros" data-exclusive-target="q05_outros_detalhe" /><span>Outros</span></label>
+                  <label class="option-chip"><input type="checkbox" value="Nunca realizei" data-none="true" /><span>Nunca realizei</span></label>
+                </div>
+                <div class="conditional-box hidden" id="q05_outros_detalhe">
+                  <label class="label" for="q05OutrosTexto">Outros procedimentos</label>
+                  <input id="q05OutrosTexto" type="text" class="input" placeholder="Especifique se desejar" />
+                </div>
+              </div>
+
+              <hr class="divider" />
+
+              <div class="question-block">
+                <legend class="question-title">06. Apresenta alguma das condições abaixo?</legend>
+                <div class="options-grid" data-group="q06_condicoes">
+                  <label class="option-chip"><input type="checkbox" value="Gestação ou possibilidade de gravidez" /><span>Gestação ou possibilidade de gravidez</span></label>
+                  <label class="option-chip"><input type="checkbox" value="Amamentação" /><span>Amamentação</span></label>
+                  <label class="option-chip"><input type="checkbox" value="Herpes recorrente" /><span>Herpes recorrente</span></label>
+                  <label class="option-chip"><input type="checkbox" value="Tendência a queloides" /><span>Tendência a queloides</span></label>
+                  <label class="option-chip"><input type="checkbox" value="Dificuldade de cicatrização" /><span>Dificuldade de cicatrização</span></label>
+                  <label class="option-chip"><input type="checkbox" value="Marca-passo ou dispositivo eletrônico implantado" /><span>Marca-passo ou dispositivo eletrônico implantado</span></label>
+                  <label class="option-chip"><input type="checkbox" value="Próteses ou implantes metálicos" /><span>Próteses ou implantes metálicos</span></label>
+                  <label class="option-chip"><input type="checkbox" value="Infecção ou ferida ativa" /><span>Infecção ou ferida ativa</span></label>
+                  <label class="option-chip"><input type="checkbox" value="Bronzeamento recente" /><span>Bronzeamento recente</span></label>
+                  <label class="option-chip"><input type="checkbox" value="Nenhuma" data-none="true" /><span>Nenhuma</span></label>
+                </div>
+              </div>
+
+              <hr class="divider" />
+
+              <div class="question-block">
+                <legend class="question-title">07. Quais são seus hábitos?</legend>
+                <div class="options-grid" data-group="q07_habitos">
+                  <label class="option-chip"><input type="checkbox" value="Tabagismo" /><span>Tabagismo</span></label>
+                  <label class="option-chip"><input type="checkbox" value="Consumo de bebidas alcoólicas" /><span>Consumo de bebidas alcoólicas</span></label>
+                  <label class="option-chip"><input type="checkbox" value="Atividade física regular" /><span>Atividade física regular</span></label>
+                  <label class="option-chip"><input type="checkbox" value="Uso diário de protetor solar" /><span>Uso diário de protetor solar</span></label>
+                </div>
+              </div>
+            </div>
+          </fieldset>
+
+          <!-- ETAPA 4: Perguntas 08, 09 e envio -->
+          <fieldset class="form-step" data-step="3">
+            <div class="card">
+              <div class="question-block">
+                <label class="question-title" for="q08_incomodo">
+                  08. O que mais incomoda você atualmente e o que gostaria de melhorar?
+                </label>
+                <textarea
+                  id="q08_incomodo"
+                  name="q08_incomodo"
+                  rows="3"
+                  class="textarea"
+                  placeholder="Os detalhes serão aprofundados pela médica durante a consulta."
+                ></textarea>
+              </div>
+
+              <hr class="divider" />
+
+              <div class="question-block">
+                <label class="question-title" for="q09_informacoes">
+                  09. Existe alguma outra informação importante que gostaria de compartilhar com sua médica?
+                </label>
+                <textarea
+                  id="q09_informacoes"
+                  name="q09_informacoes"
+                  rows="3"
+                  class="textarea"
+                  placeholder="Opcional"
+                ></textarea>
+              </div>
+
+              <p class="confidential-note">
+                Suas informações são confidenciais e destinadas ao seu atendimento médico.
+              </p>
+              <div id="submitFeedback" class="feedback-msg hidden" role="status"></div>
+            </div>
+          </fieldset>
+
+          <!-- TELA DE SUCESSO ANIMADA -->
+          <section id="successCard" class="card success-card hidden" aria-live="polite">
+            <div class="success-badge-wrap">
+              <img src="assets/logo.jpg" alt="DERMA A" class="success-logo" />
+              <div class="success-check" aria-hidden="true">✓</div>
+            </div>
+            <h2 class="success-title">Pré-consulta enviada</h2>
+            <p class="success-text">
+              Recebemos suas informações com segurança. Elas serão revisadas para o seu atendimento.
+            </p>
+            <button type="button" id="newFormBtn" class="btn btn-secondary">
+              Preencher nova ficha
+            </button>
+          </section>
+
+          <div class="nav-row" id="navRow">
+            <button type="button" id="prevBtn" class="btn btn-secondary" disabled>Voltar</button>
+            <button type="button" id="nextBtn" class="btn btn-primary">Continuar</button>
+            <button type="submit" id="submitBtn" class="btn btn-primary hidden">
+              <span class="btn-spinner hidden" id="submitSpinner" aria-hidden="true"></span>
+              <span id="submitLabel">Enviar pré-consulta</span>
+            </button>
+          </div>
+        </form>
+      </div>
     </main>
   </div>
 

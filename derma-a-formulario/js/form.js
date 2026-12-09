@@ -32,7 +32,11 @@
     ? window.supabase.createClient(cfg.supabaseUrl, cfg.supabaseAnonKey)
     : null;
 
-  // Navegação em etapas
+  // Tela de boas-vindas e navegação em etapas
+  const welcomeCard = document.getElementById("welcomeCard");
+  const formContainer = document.getElementById("formContainer");
+  const startFormBtn = document.getElementById("startFormBtn");
+
   const steps = Array.from(document.querySelectorAll(".form-step"));
   const stepperItems = Array.from(document.querySelectorAll(".step-item"));
   const stepStatus = document.getElementById("stepStatus");
@@ -48,6 +52,13 @@
   const feedback = document.getElementById("submitFeedback");
 
   let currentStep = 0;
+
+  startFormBtn?.addEventListener("click", () => {
+    welcomeCard?.classList.add("hidden");
+    formContainer?.classList.remove("hidden");
+    currentStep = 0;
+    renderStep();
+  });
 
   function renderStep() {
     successCard?.classList.add("hidden");
@@ -240,6 +251,8 @@
 
   newFormBtn?.addEventListener("click", () => {
     resetFormAfterSubmit();
+    welcomeCard?.classList.add("hidden");
+    formContainer?.classList.remove("hidden");
     renderStep();
   });
 
