@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DERMA A — Painel Clínico</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Nunito:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/admin.css" />
+</head>
+<body>
+  <div class="page">
+    <header class="topbar no-print">
+      <div class="brand admin-brand">
+        <img src="assets/logo.jpg" alt="Logo DERMA A" class="brand-logo" />
+        <div class="brand-text">
+          <div class="brand-name">D E R M A &nbsp; A</div>
+          <div class="brand-sub">PAINEL ADMINISTRATIVO &amp; TRIAGEM</div>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <a href="index.html" class="admin-link">Formulário</a>
+        <button type="button" id="themeToggle" class="theme-btn" aria-label="Alternar tema">
+          <span id="themeIcon" aria-hidden="true">☾</span>
+        </button>
+        <button type="button" id="logoutBtn" class="admin-link hidden">Sair</button>
+      </div>
+    </header>
+
+    <!-- TELA DE LOGIN -->
+    <section id="loginView" class="main auth-wrap no-print">
+      <div class="card auth-card">
+        <h1 class="step-heading">Acesso restrito da clínica</h1>
+        <p class="step-desc">Entre com a conta autorizada para validar fichas e exportar em PDF.</p>
+
+        <form id="loginForm" class="auth-form">
+          <div class="field">
+            <label class="label" for="loginEmail">E-mail</label>
+            <input id="loginEmail" type="email" class="input" required autocomplete="username" />
+          </div>
+
+          <div class="field">
+            <label class="label" for="loginPassword">Senha</label>
+            <input id="loginPassword" type="password" class="input" required autocomplete="current-password" />
+          </div>
+
+          <div id="loginError" class="feedback-msg error hidden"></div>
+
+          <button type="submit" id="loginSubmit" class="btn btn-primary full-btn">Entrar</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- DASHBOARD AUTENTICADO -->
+    <main id="dashboardView" class="main admin-main hidden">
+      <div class="admin-header no-print">
+        <div>
+          <h1 class="hero-title admin-title">Formulários</h1>
+          <p class="hero-subtitle" id="sessionUserLabel"></p>
+        </div>
+
+        <div class="toolbar">
+          <input
+            type="search"
+            id="searchInput"
+            class="input search-input"
+            placeholder="Buscar paciente por nome..."
+          />
+          <select id="statusFilter" class="input filter-select" aria-label="Filtrar por validação">
+            <option value="todos">Todos os status</option>
+            <option value="pendente">Pendentes</option>
+            <option value="validado">Validados</option>
+          </select>
+          <button type="button" id="refreshBtn" class="btn btn-secondary">Atualizar</button>
+        </div>
+      </div>
+
+      <div id="adminNotice" class="feedback-msg hidden no-print"></div>
+
+      <div class="admin-grid no-print">
+        <!-- Lista de fichas -->
+        <aside class="card list-panel">
+          <h2 class="panel-heading">Fichas recebidas (<span id="recordsCount">0</span>)</h2>
+          <div id="recordsList" class="records-list">
+            <p class="muted-empty">Carregando fichas...</p>
+          </div>
+        </aside>
+
+        <!-- Detalhes + Validação + Download PDF + Exclusão -->
+        <section class="card detail-panel" id="detailPanel">
+          <p class="muted-empty">Selecione uma ficha à esquerda para revisar, validar ou baixar em PDF.</p>
+        </section>
+      </div>
+    </main>
+
+      <div
+        id="deleteModal"
+        class="modal-backdrop hidden no-print"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="deleteModalTitle"
+      >
+      <div class="card modal-card">
+        <h2 id="deleteModalTitle" class="step-heading modal-title">Excluir pré-consulta</h2>
+        <p id="deleteModalDesc" class="modal-desc">
+          Tem certeza que deseja excluir esta ficha? Essa ação não pode ser desfeita.
+        </p>
+        <div class="modal-actions">
+          <button type="button" id="cancelDeleteBtn" class="btn btn-secondary">Cancelar</button>
+          <button type="button" id="confirmDeleteBtn" class="btn btn-danger modal-confirm-btn">
+            Confirmar exclusão
+          </button>
+        </div>
+      </div>
+  </div>
+
+
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
+  <script src="js/config.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>
