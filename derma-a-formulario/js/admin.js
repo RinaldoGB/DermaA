@@ -313,13 +313,17 @@
     return "Não";
   }
 
-  function loadLogoDataUrl(src) {
+    function loadLogoDataUrl(src) {
     return new Promise((resolve) => {
       const img = new Image();
       img.onload = () => {
         try {
-          const w = img.naturalWidth || 160;
-          const h = img.naturalHeight || 200;
+          const baseW = img.naturalWidth || 36;
+          const baseH = img.naturalHeight || 54;
+          const scale = Math.max(8, 360 / baseW);
+          const w = Math.round(baseW * scale);
+          const h = Math.round(baseH * scale);
+
           const canvas = document.createElement("canvas");
           canvas.width = w;
           canvas.height = h;
@@ -330,7 +334,7 @@
           ctx.drawImage(img, 0, 0, w, h);
 
           resolve({
-            dataUrl: canvas.toDataURL("image/jpeg", 0.92),
+            dataUrl: canvas.toDataURL("image/jpeg", 0.95),
             format: "JPEG"
           });
         } catch (err) {
@@ -365,18 +369,18 @@
     // Cabeçalho sem assimetria: base da logo (logoY + logoH) alinhada exatamente à linha inferior do texto (subY)
     const logoAsset = await loadLogoDataUrl(LOGO_PATH);
 
-    const subY = 24;            // Posição vertical da última linha de texto
-    const titleY = subY - 5.5;  // Posição vertical do título ("D E R M A   A" / "Pré consulta")
-    const logoH = 20;           // Tamanho vertical da logo (ajuste aqui)
-    const logoW = 16.5;         // Largura da logo (ajuste aqui)
-    const logoY = 10;// Base da logo cravada em subY
+    const subY = 24;
+    const titleY = subY - 5.5;
+    const logoH = 13.5;
+    const logoW = 9; 
+    const logoY = subY - logoH + 2;
 
     let textStartX = margin;
 
     if (logoAsset?.dataUrl) {
       try {
         doc.addImage(logoAsset.dataUrl, logoAsset.format, margin, logoY, logoW, logoH);
-        textStartX = margin + logoW + 1; // Distância horizontal entre logo e texto
+        textStartX = margin + logoW + 3;
       } catch (imgErr) {
         console.warn("Erro ao inserir imagem no jsPDF, seguindo sem logo:", imgErr);
       }
@@ -403,26 +407,47 @@
     y += 6;
 
     // Bloco de identificação do paciente
-    doc.setFillColor(250, 248, 244);
-    doc.setDrawColor(226, 217, 200);
-    doc.roundedRect(margin, y, contentWidth, 16, 2, 2, "FD");
+    const boxHeight = 17.5;
+    const colNascX = margin + contentWidth * 0.58;
+    const colEnvX = margin + contentWidth * 0.77;
 
+    // Fundo marfim suave sem contorno pesado
+    doc.setFillColor(251, 249, 244);
+    doc.rect(margin, y, contentWidth, boxHeight, "F");
+
+    // Filete dourado vertical na borda esquerda
+    doc.setFillColor(158, 123, 71);
+    doc.rect(margin, y, 1.1, boxHeight, "F");
+
+    // Divisórias verticais discretas entre colunas
+    doc.setDrawColor(228, 219, 203);
+    doc.setLineWidth(0.25);
+    doc.line(colNascX - 3, y + 3, colNascX - 3, y + boxHeight - 3);
+    doc.line(colEnvX - 3, y + 3, colEnvX - 3, y + boxHeight - 3);
+
+    // Rótulos superiores em uppercase discreto
     doc.setFont("helvetica", "bold");
-    doc.setFontSize(8.5);
-    doc.setTextColor(103, 94, 84);
-    doc.text("PACIENTE", margin + 4, y + 5.5);
-    doc.text("NASCIMENTO", margin + 104, y + 5.5);
-    doc.text("ENVIADO EM", margin + 138, y + 5.5);
+    doc.setFontSize(7.2);
+    doc.setTextColor(133, 101, 54);
+    doc.text("PACIENTE", margin + 5, y + 5.5);
+    doc.text("NASCIMENTO", colNascX, y + 5.5);
+    doc.text("ENVIADO EM", colEnvX, y + 5.5);
+
+    // Valores do paciente
+    doc.setFont("helvetica", "bold");
+    doc.setFontSize(9.8);
+    doc.setTextColor(42, 37, 32);
+    const maxNomeWidth = (colNascX - 5) - (margin + 5);
+    const nomeTruncado = doc.splitTextToSize(String(rec.nome_completo || "—"), maxNomeWidth)[0];
+    doc.text(nomeTruncado, margin + 5, y + 12.2);
 
     doc.setFont("helvetica", "normal");
-    doc.setFontSize(9.5);
-    doc.setTextColor(42, 37, 32);
-    const nomeTruncado = doc.splitTextToSize(String(rec.nome_completo || "—"), 95)[0];
-    doc.text(nomeTruncado, margin + 4, y + 11.5);
-    doc.text(formatDateBr(rec.data_nascimento), margin + 104, y + 11.5);
-    doc.text(formatDateTimeBr(rec.created_at), margin + 138, y + 11.5);
+    doc.setFontSize(9);
+    doc.setTextColor(65, 58, 50);
+    doc.text(formatDateBr(rec.data_nascimento), colNascX, y + 12.2);
+    doc.text(formatDateTimeBr(rec.created_at), colEnvX, y + 12.2);
 
-    y += 23;
+    y += boxHeight + 6.5;
 
     // Perguntas 01 a 09
     const sections = [

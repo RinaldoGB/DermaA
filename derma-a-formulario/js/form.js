@@ -88,32 +88,186 @@
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
 
-  function validateCurrentStep() {
-    if (currentStep === 0) {
+  function clearStepErrors(stepIndex) {
+    const stepEl = steps[stepIndex];
+    if (!stepEl) return;
+    stepEl.querySelectorAll(".step-validation-msg").forEach((el) => el.remove());
+    stepEl.querySelectorAll(".error-msg").forEach((el) => {
+      el.textContent = "";
+    });
+  }
+
+  function showQuestionError(anchorEl, message) {
+    if (!anchorEl) return;
+    const msgEl = document.createElement("p");
+    msgEl.className = "error-msg step-validation-msg";
+    msgEl.style.marginTop = "8px";
+    msgEl.textContent = message;
+    anchorEl.insertAdjacentElement("afterend", msgEl);
+  }
+
+  function hasCheckedOption(groupName) {
+    const group = document.querySelector(`[data-group="${groupName}"]`);
+    if (!group) return false;
+    return group.querySelectorAll('input[type="checkbox"]:checked').length > 0;
+  }
+
+  function isOptionChecked(groupName, optionValue) {
+    const group = document.querySelector(`[data-group="${groupName}"]`);
+    if (!group) return false;
+    return Array.from(group.querySelectorAll('input[type="checkbox"]:checked')).some(
+      (cb) => cb.value === optionValue
+    );
+  }
+
+  function getSelectedRadio(name) {
+    const checked = document.querySelector(`input[name="${name}"]:checked`);
+    return checked ? checked.value : null;
+  }
+
+  function isNotFutureDate(isoDateStr) {
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(isoDateStr)) return false;
+    const [y, m, d] = isoDateStr.split("-").map(Number);
+    const chosen = new Date(y, m - 1, d);
+    const now = new Date();
+    const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    if (
+      chosen.getFullYear() !== y ||
+      chosen.getMonth() !== m - 1 ||
+      chosen.getDate() !== d
+    ) {
+      return false;
+    }
+    return chosen <= today && y >= 1900;
+  }
+
+  function validateStep(stepIndex) {
+    clearStepErrors(stepIndex);
+    let valid = true;
+    let firstInvalidEl = null;
+
+    const markInvalid = (el, message) => {
+      showQuestionError(el, message);
+      valid = false;
+      if (!firstInvalidEl) firstInvalidEl = el;
+    };
+
+    if (stepIndex === 0) {
       const nomeInput = document.getElementById("nomeCompleto");
       const nascInput = document.getElementById("dataNascimento");
       const errNome = document.querySelector('[data-for="nomeCompleto"]');
       const errNasc = document.querySelector('[data-for="dataNascimento"]');
 
-      let valid = true;
-      errNome.textContent = "";
-      errNasc.textContent = "";
+      if (!nomeInput?.value.trim()) {
+        if (errNome) errNome.textContent = "Informe seu nome completo.";
+        valid = false;
+        if (!firstInvalidEl) firstInvalidEl = nomeInput;
+      }
 
-      if (!nomeInput.value.trim()) {
-        errNome.textContent = "Informe seu nome completo.";
+      const nascVal = (nascInput?.value || "").trim();
+      if (!nascVal) {
+        if (errNasc) errNasc.textContent = "Informe sua data de nascimento.";
         valid = false;
-      }
-      if (!nascInput.value) {
-        errNasc.textContent = "Informe sua data de nascimento.";
+        if (!firstInvalidEl) firstInvalidEl = nascInput;
+      } else if (!isNotFutureDate(nascVal)) {
+        if (errNasc) errNasc.textContent = "Informe uma data de nascimento válida.";
         valid = false;
+        if (!firstInvalidEl) firstInvalidEl = nascInput;
       }
-      return valid;
+    }
+
+    if (stepIndex === 1) {
+      const q01Group = document.querySelector('[data-group="q01_motivo"]');
+      const q01OutrosInput = document.getElementById("q01OutrosTexto");
+      if (!hasCheckedOption("q01_motivo")) {
+        markInvalid(q01Group, "Selecione pelo menos um motivo para a consulta.");
+      } else if (isOptionChecked("q01_motivo", "Outros") && !q01OutrosInput?.value.trim()) {
+        markInvalid(q01OutrosInput, "Especifique qual é o outro motivo.");
+      }
+
+      const q02Group = document.querySelector('[data-group="q02_saude"]');
+      const q02OutrasInput = document.getElementById("q02OutrasTexto");
+      if (!hasCheckedOption("q02_saude")) {
+        markInvalid(q02Group, "Selecione uma condição de saúde ou marque 'Nenhuma'.");
+      } else if (isOptionChecked("q02_saude", "Outras") && !q02OutrasInput?.value.trim()) {
+        markInvalid(q02OutrasInput, "Especifique as outras condições de saúde.");
+      }
+
+      const q03Group = document.querySelector('[data-group="q03_alergia"]');
+      const q03Radio = getSelectedRadio("q03_alergia");
+      const q03DetalheInput = document.getElementById("q03AlergiaDetalhe");
+      if (!q03Radio) {
+        markInvalid(q03Group, "Informe se possui alguma alergia (Sim ou Não).");
+      } else if (q03Radio === "Sim" && !q03DetalheInput?.value.trim()) {
+        markInvalid(q03DetalheInput, "Descreva quais alergias e reações você apresenta.");
+      }
+    }
+
+    if (stepIndex === 2) {
+      const q04Group = document.querySelector('[data-group="q04_medicamentos"]');
+      const q04OutrosInput = document.getElementById("q04OutrosTexto");
+      if (!hasCheckedOption("q04_medicamentos")) {
+        markInvalid(q04Group, "Selecione um medicamento ou marque 'Nenhum'.");
+      } else if (isOptionChecked("q04_medicamentos", "Outros") && !q04OutrosInput?.value.trim()) {
+        markInvalid(q04OutrosInput, "Especifique os outros medicamentos.");
+      }
+
+      const q05Group = document.querySelector('[data-group="q05_procedimentos"]');
+      const q05OutrosInput = document.getElementById("q05OutrosTexto");
+      if (!hasCheckedOption("q05_procedimentos")) {
+        markInvalid(q05Group, "Selecione um procedimento ou marque 'Nunca realizei'.");
+      } else if (
+        isOptionChecked("q05_procedimentos", "Outros") &&
+        !q05OutrosInput?.value.trim()
+      ) {
+        markInvalid(q05OutrosInput, "Especifique os outros procedimentos.");
+      }
+
+      const q06Group = document.querySelector('[data-group="q06_condicoes"]');
+      if (!hasCheckedOption("q06_condicoes")) {
+        markInvalid(q06Group, "Selecione uma condição ou marque 'Nenhuma'.");
+      }
+
+      const q07Group = document.querySelector('[data-group="q07_habitos"]');
+      const q07OutrosInput = document.getElementById("q07OutrosTexto");
+      if (!hasCheckedOption("q07_habitos")) {
+        markInvalid(q07Group, "Selecione pelo menos um hábito ou 'Outros'.");
+      } else if (isOptionChecked("q07_habitos", "Outros") && !q07OutrosInput?.value.trim()) {
+        markInvalid(q07OutrosInput, "Especifique os outros hábitos.");
+      }
+    }
+
+    if (stepIndex === 3) {
+      const q08Input = document.getElementById("q08_incomodo");
+      if (!q08Input?.value.trim()) {
+        markInvalid(q08Input, "Conte o que mais incomoda você atualmente ou o que deseja melhorar.");
+      }
+    }
+
+    if (!valid && firstInvalidEl) {
+      firstInvalidEl.scrollIntoView({ behavior: "smooth", block: "center" });
+      if (typeof firstInvalidEl.focus === "function") {
+        firstInvalidEl.focus({ preventScroll: true });
+      }
+    }
+
+    return valid;
+  }
+
+  function validateAllStepsBeforeSubmit() {
+    for (let i = 0; i < steps.length; i += 1) {
+      if (!validateStep(i)) {
+        currentStep = i;
+        renderStep();
+        validateStep(i);
+        return false;
+      }
     }
     return true;
   }
 
   nextBtn?.addEventListener("click", () => {
-    if (!validateCurrentStep()) return;
+    if (!validateStep(currentStep)) return;
     if (currentStep < steps.length - 1) {
       currentStep += 1;
       renderStep();
@@ -124,6 +278,18 @@
     if (currentStep > 0) {
       currentStep -= 1;
       renderStep();
+    }
+  });
+
+  // Evita que pressionar Enter dentro de inputs simples dispare submit acidentalmente
+  form?.addEventListener("keydown", (event) => {
+    if (
+      event.key === "Enter" &&
+      event.target instanceof HTMLElement &&
+      event.target.tagName === "INPUT" &&
+      event.target.type !== "submit"
+    ) {
+      event.preventDefault();
     }
   });
 
@@ -194,11 +360,6 @@
     );
   }
 
-  function getSelectedRadio(name) {
-    const checked = document.querySelector(`input[name="${name}"]:checked`);
-    return checked ? checked.value : null;
-  }
-
   function collectPayload() {
     return {
       nome_completo: document.getElementById("nomeCompleto").value.trim(),
@@ -246,6 +407,7 @@
 
   function resetFormAfterSubmit() {
     form.reset();
+    steps.forEach((_s, idx) => clearStepErrors(idx));
     document.querySelectorAll(".conditional-box").forEach((box) => box.classList.add("hidden"));
     currentStep = 0;
   }
@@ -259,7 +421,17 @@
 
   form?.addEventListener("submit", async (event) => {
     event.preventDefault();
-    if (!validateCurrentStep()) return;
+
+    // Só permite envio real se estiver na última etapa
+    if (currentStep !== steps.length - 1) {
+      if (validateStep(currentStep)) {
+        currentStep += 1;
+        renderStep();
+      }
+      return;
+    }
+
+    if (!validateAllStepsBeforeSubmit()) return;
 
     // Honeypot anti-bot
     const honeypot = document.getElementById("website")?.value;
